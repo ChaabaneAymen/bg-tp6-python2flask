@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- Template retourné par la route /dataJson avec render_template (slides 113 et 115) -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Données JSON</title>
+    <!-- CSS du dossier "static" (slide 115) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- url_for : notion complémentaire, non vue dans le cours -->
+</head>
+<body>
+
+    <div id="json_container">
+        <!-- JSON qui encode les 3 variables persons (clé "data"), lignes et points, construit dans app.py (slide 33).
+             Affichage avec les double accolades Jinja (slides 128 et 134) -->
+        <p id="json">{{ donnees_json }}</p>
+
+        <!-- Bouton Retour : revient à la page d'accueil "/" (slide 102) -->
+        <a href="/" class="btn-form">Retour</a>
+    </div>
+
+</body>
+</html>

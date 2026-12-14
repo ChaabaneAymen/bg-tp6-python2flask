@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- Template retourné par la route /formDelete avec render_template (slides 113 et 115) -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Supprimer une personne</title>
+    <!-- CSS du dossier "static" (slide 115) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- url_for : notion complémentaire, non vue dans le cours -->
+</head>
+<body>
+
+    <!-- Formulaire envoyé en POST vers la route /deletePerson (slides 117, 121, 131 et 132) -->
+    <form action="/deletePerson" method="POST">
+
+        <div id="form_container">
+            <div class="form_group">
+                <label class="form_label">ID:</label>
+                <!-- name="id" : récupéré côté serveur avec request.form["id"] (slide 132) -->
+                <input type="number" id="form_id" name="id" class="form_field" min="1" required/>
+            </div>
+
+            <!-- Bouton Supprimer : envoie le formulaire vers /deletePerson -->
+            <button type="submit" class="btn-form">Supprimer</button>
+            <!-- Bouton Annuler : retour à la page d'accueil "/" (slide 102) -->
+            <a href="/" class="btn-form">Annuler</a>
+        </div>
+
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- Template retourné par la route /formAdd avec render_template (slides 113 et 115) -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une personne</title>
+    <!-- CSS du dossier "static" (slide 115) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- url_for : notion complémentaire, non vue dans le cours -->
+</head>
+<body>
+
+    <!-- Formulaire HTML pour envoyer des données au serveur (slide 117).
+         action : route qui récupère les données, ici /addPerson (slide 121)
+         method : POST, les données sont envoyées dans le corps de la requête (slides 131 et 132) -->
+    <form action="/addPerson" method="POST">
+
+        <!-- "form_container", "form_group", "form_label", "form_field" : noms repris du TP4 (étape 5) -->
+        <div id="form_container">
+            <div class="form_group">
+                <label class="form_label">Nom:</label>
+                <!-- name="nom" : récupéré côté serveur avec request.form["nom"] (slide 132) -->
+                <input type="text" id="form_nom" name="nom" class="form_field" required/>
+            </div>
+            <div class="form_group">
+                <label class="form_label">Prénom:</label>
+                <!-- name="prenom" (slide 132) -->
+                <input type="text" id="form_prenom" name="prenom" class="form_field" required/>
+            </div>
+            <div class="form_group">
+                <label class="form_label">Points:</label>
+                <!-- name="points" (slide 132) -->
+                <input type="number" id="form_points" name="points" class="form_field" required/>
+            </div>
+
+            <!-- Bouton Ajouter : envoie le formulaire vers /addPerson -->
+            <button type="submit" class="btn-form">Ajouter</button>
+            <!-- Bouton Annuler : retour à la page d'accueil "/" (route index, slide 102) -->
+            <a href="/" class="btn-form">Annuler</a>
+        </div>
+
+    </form>
+
+</body>
+</html>

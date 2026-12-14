@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Template retourné par la route "/" avec render_template (slides 113 et 115), placé dans le dossier "templates" -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TP 6 - Flask</title>
+    <!-- Le CSS est dans le dossier "static" (slide 115) : url_for('static', ...) génère le chemin -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- url_for : notion complémentaire, non vue dans le cours -->
+</head>
+<body>
+
+    <!-- Conteneur du tableau, identifiant "table_container" (TP4, étape 1) -->
+    <div id="table_container">
+
+        <table id="tableau">
+            <!-- En-tête du tableau (identique au TP4) -->
+            <tr>
+                <th>N°</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Points</th>
+                <th>Select</th>
+            </tr>
+
+            <!-- Boucle for Jinja (slides 38 et 140) : une ligne <tr> générée par dictionnaire de la liste persons,
+                 comme dans le principe de page dynamique du slide 65 -->
+            {% for p in persons %}
+            <tr class="row">
+                <!-- loop.index : numéro calculé à chaque affichage, commence à 1
+                     (notion complémentaire, non vue dans le cours) -->
+                <!-- Double accolades Jinja pour afficher une valeur (slides 128 et 134) -->
+                <td class="col_number">{{ loop.index }}</td>
+                <td class="col_text">{{ p.nom }}</td>
+                <td class="col_text">{{ p.prenom }}</td>
+                <td class="col_number">{{ p.points }}</td>
+                <td class="col_chkbox"><input type="checkbox"/></td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <!-- Espace résumé "container_summary" avec p1, p2, p3 (TP4, étape 4)
+             Valeurs passées par app.py avec render_template (slide 126) et affichées avec les double accolades Jinja (slide 128) -->
+        <div id="container_summary">
+            <p id="p1">{{ lignes }} ligne(s)</p>
+            <p id="p2"></p>
+            <p id="p3">Total point(s)= {{ points }}</p>
+        </div>
+
+        <!-- Boutons de contrôle dans "container_btn" (TP4, étape 6).
+             Chaque lien mène vers une route Flask (slides 105 à 108) -->
+        <div id="container_btn">
+            <a href="/dataJson" class="btn-consol">Console Tableau</a>
+            <a href="/formDelete" class="btn-del">Supprimer</a>
+            <a href="/formAdd" class="btn-add">Ajouter</a>
+        </div>
+
+    </div>
+</body>
+</html>
